@@ -57,20 +57,20 @@ const slides = [
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [direction, setDirection] = useState(1);
+
 
   const nextSlide = useCallback(() => {
-    setDirection(1);
+
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   }, []);
 
   const prevSlide = useCallback(() => {
-    setDirection(-1);
+
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, []);
 
   const goToSlide = (index: number) => {
-    setDirection(index > currentSlide ? 1 : -1);
+
     setCurrentSlide(index);
   };
 
